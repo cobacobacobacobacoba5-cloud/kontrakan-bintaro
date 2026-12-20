@@ -7,7 +7,7 @@
   <meta name="description" content="Pilihan kontrakan &amp; kos strategis di Bintaro BSD (Parigi) dan Bintaro Sudimara (Jombang) mulai Rp 850.000/bulan. Bebas banjir, parkir mobil luas, dekat Stasiun Sudimara &amp; Tol Parigi. Hubungi Ibu Dani via WhatsApp." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Katalog Kontrakan &amp; Kos Bintaro BSD — Parigi &amp; Sudimara" />
-  <meta property="og:description" content="Hunian kontrakan &amp; kos siap huni di Bintaro BSD (Parigi) dan Sudimara (Jombang) mulai Rp 850.000/bln. Cek harga, fasilitas, foto asli, lokasi Maps, dan chat WhatsApp Ibu Dani." />
+  <meta property="og:description" content="Hunian kontrakan &amp; kos siap huni di Bintaro BSD (Parigi) dan Sudimara (Jombang) mulai Rp 850.000/bln. Cek harga, fasilitas, foto asli, lokasi Maps, dan jadwalkan survei bersama Ibu Dani." />
   <meta property="og:url" content="https://cobacobacobacobacoba5-cloud.github.io/kontrakan-bintaro/" />
   <meta property="og:image" content="https://cobacobacobacobacoba5-cloud.github.io/kontrakan-bintaro/assets/loc1-01-fasad-hero.jpg" />
   <meta property="og:image:alt" content="Tampak Depan Kontrakan dan Kos Bintaro BSD CoLiving Parigi" />
@@ -103,23 +103,29 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.9rem;
+      font-family: inherit;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
     }
     .btn:active { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
     .btn-wa {
       background: var(--wa);
       color: #fff;
     }
-    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-wa:hover:not(:disabled) { background: var(--wa-hover); }
     .btn-outline {
       background: #fff;
       color: var(--primary-dark);
       border-color: var(--border);
     }
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
@@ -225,7 +231,7 @@
     }
 
     /* Sections */
-    main { max-width: var(--maxw); margin: 0 auto; padding: 36px 20px 64px; }
+    main { max-width: var(--maxw); margin: 0 auto; padding: 36px 20px 84px; }
     section { margin-bottom: 52px; }
     .section-head {
       display: flex;
@@ -342,12 +348,16 @@
     .loc-actions {
       margin-top: auto;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       padding-top: 6px;
     }
+    .loc-actions .btn {
+      flex: 1;
+      white-space: nowrap;
+    }
 
-    /* Unit Cards */
+    /* Unit Cards & Swipeable Photo Carousel */
     .unit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -358,11 +368,94 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
+      overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+    }
+    .unit-carousel {
+      position: relative;
+      background: #e4ece8;
+      border-bottom: 1px solid var(--border);
+    }
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(12, 34, 26, 0.72);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 3;
+      transition: background 0.15s ease;
+    }
+    .carousel-btn:hover { background: rgba(12, 34, 26, 0.92); }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-counter {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(12, 34, 26, 0.8);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .carousel-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(12, 34, 26, 0.72);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .unit-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
       gap: 12px;
+      flex: 1;
     }
     .unit-top {
       display: flex;
@@ -428,12 +521,25 @@
     .unit-foot .btn { flex: 1; }
 
     /* Comparison Table */
+    .table-swipe-hint {
+      display: none;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+    }
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     table {
       width: 100%;
@@ -495,6 +601,7 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
+      margin: 0;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .photo-card:hover {
@@ -563,11 +670,315 @@
       font-size: 0.84rem;
     }
 
+    /* Floating Assistant Button */
+    .assistant-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: linear-gradient(135deg, var(--primary), #15803d);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(10, 65, 48, 0.34);
+      cursor: pointer;
+    }
+    .assistant-fab:hover { filter: brightness(1.06); }
+    .fab-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #86efac;
+      box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.28);
+    }
+
+    /* Virtual Assistant Modal */
+    .va-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 22, 17, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .va-backdrop.open { display: flex; }
+    .va-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 50px rgba(8, 22, 17, 0.35);
+      border: 1px solid var(--border);
+    }
+    .va-head {
+      background: linear-gradient(135deg, #0c3b2c, #14644b);
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .va-head-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .va-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .va-head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+    .va-head p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .va-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .va-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      gap: 6px;
+    }
+    .va-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .va-tab.active {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(15, 45, 34, 0.08);
+    }
+    .va-body {
+      padding: 16px 18px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .va-panel { display: none; flex-direction: column; gap: 13px; }
+    .va-panel.active { display: flex; }
+
+    /* FAQ Tab */
+    .faq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .faq-chip {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .faq-chip.active, .faq-chip:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .faq-search {
+      display: flex;
+      gap: 8px;
+    }
+    .faq-search input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+    .faq-search input:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .faq-answer {
+      background: #f8fbf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+    .faq-answer h4 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+    .faq-answer ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .faq-answer li { margin-bottom: 4px; }
+    .faq-answer p { margin: 0 0 6px; }
+    .faq-answer p:last-child { margin-bottom: 0; }
+    .faq-answer a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Survey Form Tab */
+    .va-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .va-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .va-field input, .va-field select {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    .va-field input:focus, .va-field select:focus {
+      outline: 2px solid var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .va-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .veh-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .veh-opt {
+      position: relative;
+    }
+    .veh-opt input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .veh-opt span {
+      display: block;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .veh-opt input:checked + span {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .va-alert {
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      display: none;
+    }
+    .va-alert.show { display: block; }
+    .va-alert-warn {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+    }
+    .va-alert-info {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+    }
+    .va-switch-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .va-switch-btn {
+      background: #fff;
+      border: 1px solid #d97706;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .va-switch-btn:hover {
+      background: #fef3c7;
+    }
+    .va-form-hint {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 140;
       background: rgba(8, 18, 14, 0.88);
       display: none;
       align-items: center;
@@ -613,10 +1024,13 @@
       .hero-inner, .loc-grid, .unit-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-links { display: none; }
+      .table-swipe-hint { display: block; }
     }
     @media (max-width: 520px) {
       .hero-stats { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: 1fr; }
+      .va-row-2 { grid-template-columns: 1fr; }
+      .assistant-fab { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 0.82rem; }
     }
   </style>
 </head>
@@ -633,9 +1047,9 @@
         <a href="#perbandingan">Perbandingan</a>
         <a href="#galeri">Galeri Foto</a>
       </nav>
-      <a class="btn btn-wa btn-sm" href="https://wa.me/6281315210126" target="_blank" rel="noopener">
-        Chat Ibu Dani
-      </a>
+      <button class="btn btn-wa btn-sm" type="button" data-open-va="faq">
+        Asisten Ibu Dani
+      </button>
     </div>
   </header>
 
@@ -650,9 +1064,9 @@
           kontrakan hemat di bawah Rp 1 juta di <strong>Jombang (Bintaro Sudimara)</strong>.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-wa" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20ingin%20tanya%20ketersediaan%20unit%20kontrakan%20%2F%20kos%20di%20Bintaro." target="_blank" rel="noopener">
-            Tanya Ketersediaan via WhatsApp
-          </a>
+          <button class="btn btn-wa" type="button" data-open-va="faq">
+            Tanya Cepat &amp; Jadwalkan Survei
+          </button>
           <a class="btn btn-outline" href="#unit">Lihat 4 Pilihan Unit</a>
         </div>
         <div class="hero-stats">
@@ -665,8 +1079,8 @@
             <span>Parigi &amp; Sudimara (Maps 5.0)</span>
           </div>
           <div class="stat-box">
-            <strong>Token 1300W</strong>
-            <span>Listrik mandiri setiap unit</span>
+            <strong>Bebas Deposit</strong>
+            <span>Token mandiri 1300W</span>
           </div>
         </div>
       </div>
@@ -722,9 +1136,9 @@
             </p>
             <div class="loc-actions">
               <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/Kontrakan+dan+Kos+Bintaro+BSD/@-6.2835991,106.6929457,17z" target="_blank" rel="noopener">
-                Buka Google Maps Lokasi 1
+                Google Maps
               </a>
-              <a class="btn btn-wa btn-sm" href="#unit">Lihat Unit 1A / 1B / 1C</a>
+              <a class="btn btn-wa btn-sm" href="#unit">Lihat Unit</a>
             </div>
           </div>
         </article>
@@ -752,9 +1166,9 @@
             </p>
             <div class="loc-actions">
               <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/place/Kontrakan+Bintaro+Sudimara/@-6.289879,106.6998837,17z" target="_blank" rel="noopener">
-                Buka Google Maps Lokasi 2
+                Google Maps
               </a>
-              <a class="btn btn-wa btn-sm" href="#unit">Lihat Unit 2A</a>
+              <a class="btn btn-wa btn-sm" href="#unit-2a">Lihat Unit 2A</a>
             </div>
           </div>
         </article>
@@ -766,119 +1180,208 @@
       <div class="section-head">
         <div>
           <h2>Pilihan Tipe Unit &amp; Harga</h2>
-          <p>Klik tombol WhatsApp pada unit yang diminati untuk langsung chat dengan Ibu Dani (0813-1521-0126).</p>
+          <p>Geser foto langsung di tiap kartu unit (klik foto untuk zoom), lalu cek info &amp; jadwal survei lewat Asisten Ibu Dani.</p>
         </div>
       </div>
 
       <div class="unit-grid">
-        <article class="unit-card">
-          <div class="unit-top">
-            <div>
-              <span class="unit-code">Unit 1A &middot; Bintaro BSD (Parigi)</span>
-              <h3>Kontrakan 4x6 m (Kamar Tertutup)</h3>
+        <!-- Unit 1A: 4 foto -->
+        <article class="unit-card" id="unit-1a">
+          <div class="unit-carousel" data-carousel>
+            <div class="carousel-track" aria-label="Galeri foto Unit 1A">
+              <div class="carousel-slide" data-zoom-src="assets/loc1-04-unit1a-kamar.jpg" data-caption="Unit 1A (Parigi) — Kamar tidur tertutup berpintu kayu geser &amp; jendela besar">
+                <img src="assets/loc1-04-unit1a-kamar.jpg" alt="Interior kamar tertutup Unit 1A Bintaro BSD Parigi" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-05-unit1a-dapur-km.jpg" data-caption="Unit 1A (Parigi) — Dapur dalam, wastafel keramik &amp; kamar mandi kloset duduk">
+                <img src="assets/loc1-05-unit1a-dapur-km.jpg" alt="Dapur dalam dan kamar mandi kloset duduk Unit 1A" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-01-fasad-hero.jpg" data-caption="Lokasi 1 (Parigi) — Tampak depan modern 2 lantai &amp; halaman parkir">
+                <img src="assets/loc1-01-fasad-hero.jpg" alt="Tampak depan 2 lantai Bintaro BSD Parigi" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-02-parkir-mobil.webp" data-caption="Lokasi 1 (Parigi) — Area parkir mobil luas berpagar (muat 3–4 mobil)">
+                <img src="assets/loc1-02-parkir-mobil.webp" alt="Area parkir mobil luas berpagar Bintaro BSD Parigi" loading="lazy" />
+              </div>
             </div>
-            <div class="unit-price">
-              <strong>Rp 1.800.000</strong>
-              <span>/ bulan</span>
+            <button class="carousel-btn prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto berikutnya">&rsaquo;</button>
+            <span class="carousel-hint">Geser / Klik zoom</span>
+            <span class="carousel-counter">1/4</span>
+          </div>
+          <div class="unit-body">
+            <div class="unit-top">
+              <div>
+                <span class="unit-code">Unit 1A &middot; Bintaro BSD (Parigi)</span>
+                <h3>Kontrakan 4x6 m (Kamar Tertutup)</h3>
+              </div>
+              <div class="unit-price">
+                <strong>Rp 1.800.000</strong>
+                <span>/ bulan</span>
+              </div>
             </div>
-          </div>
-          <div class="unit-meta">
-            <span>4x6 m</span>
-            <span>Token 1300W</span>
-            <span>WiFi &amp; CCTV 24 Jam</span>
-            <span>Parkir Mobil Luas</span>
-          </div>
-          <p class="unit-specs">
-            Kamar tidur tertutup berpintu &amp; berkunci, ruang tamu, dapur dalam, kamar mandi kloset duduk, bebas banjir. Ideal untuk pasangan muda, keluarga kecil, atau pekerja BSD/Bintaro bermobil.
-          </p>
-          <div class="unit-foot">
-            <a class="btn btn-wa" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kontrakan%20Bintaro%20BSD%20Parigi%20(Unit%201A%20-%20Rp%201%2C8%20jt%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">
-              Tanya Unit 1A via WhatsApp
-            </a>
+            <div class="unit-meta">
+              <span>4x6 m</span>
+              <span>Token 1300W</span>
+              <span>WiFi &amp; CCTV 24 Jam</span>
+              <span>Parkir Mobil Luas</span>
+            </div>
+            <p class="unit-specs">
+              Kamar tidur tertutup berpintu &amp; berkunci, ruang tamu, dapur dalam, kamar mandi kloset duduk, bebas banjir. Ideal untuk pasangan muda, keluarga kecil, atau pekerja BSD/Bintaro bermobil.
+            </p>
+            <div class="unit-foot">
+              <button class="btn btn-wa" type="button" data-open-va="survey" data-unit="1A">
+                Cek Ketersediaan &amp; Survei Unit 1A
+              </button>
+            </div>
           </div>
         </article>
 
-        <article class="unit-card">
-          <div class="unit-top">
-            <div>
-              <span class="unit-code">Unit 1B &middot; Bintaro BSD (Parigi)</span>
-              <h3>Kos Non-AC Furnished 3x4 m</h3>
+        <!-- Unit 1B: 3 foto -->
+        <article class="unit-card" id="unit-1b">
+          <div class="unit-carousel" data-carousel>
+            <div class="carousel-track" aria-label="Galeri foto Unit 1B">
+              <div class="carousel-slide" data-zoom-src="assets/loc1-06-kos-furnished.jpg" data-caption="Unit 1B (Parigi) — Interior kamar kos Non-AC furnished lengkap siap huni">
+                <img src="assets/loc1-06-kos-furnished.jpg" alt="Interior kamar kos furnished lengkap Unit 1B" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-07-kos-km-dalam.jpg" data-caption="Unit 1B (Parigi) — Kamar mandi dalam kloset duduk &amp; lemari kayu 2 pintu">
+                <img src="assets/loc1-07-kos-km-dalam.jpg" alt="Kamar mandi dalam kloset duduk dan lemari 2 pintu Unit 1B" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-02-parkir-mobil.webp" data-caption="Lokasi 1 (Parigi) — Area parkir mobil &amp; motor luas berpagar">
+                <img src="assets/loc1-02-parkir-mobil.webp" alt="Area parkir mobil luas berpagar Bintaro BSD Parigi" loading="lazy" />
+              </div>
             </div>
-            <div class="unit-price">
-              <strong>Rp 1.200.000</strong>
-              <span>/ bulan</span>
+            <button class="carousel-btn prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto berikutnya">&rsaquo;</button>
+            <span class="carousel-hint">Geser / Klik zoom</span>
+            <span class="carousel-counter">1/3</span>
+          </div>
+          <div class="unit-body">
+            <div class="unit-top">
+              <div>
+                <span class="unit-code">Unit 1B &middot; Bintaro BSD (Parigi)</span>
+                <h3>Kos Non-AC Furnished 3x4 m</h3>
+              </div>
+              <div class="unit-price">
+                <strong>Rp 1.200.000</strong>
+                <span>/ bulan</span>
+              </div>
             </div>
-          </div>
-          <div class="unit-meta">
-            <span>3x4 m</span>
-            <span>Furnished</span>
-            <span>Token 1300W</span>
-            <span>WiFi &amp; CCTV 24 Jam</span>
-            <span>Parkir Mobil Luas</span>
-          </div>
-          <p class="unit-specs">
-            Kamar kos furnished siap huni (dipan, kasur, lemari, meja &amp; kursi), kamar mandi dalam kloset duduk, penjaga kos, bebas banjir. Cocok untuk karyawan atau mahasiswa dengan budget hemat.
-          </p>
-          <div class="unit-foot">
-            <a class="btn btn-wa" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kos%20Non-AC%20Bintaro%20BSD%20Parigi%20(Unit%201B%20-%20Rp%201%2C2%20jt%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">
-              Tanya Unit 1B via WhatsApp
-            </a>
+            <div class="unit-meta">
+              <span>3x4 m</span>
+              <span>Furnished</span>
+              <span>Token 1300W</span>
+              <span>WiFi &amp; CCTV 24 Jam</span>
+              <span>Parkir Mobil Luas</span>
+            </div>
+            <p class="unit-specs">
+              Kamar kos furnished siap huni (dipan, kasur, lemari, meja &amp; kursi), kamar mandi dalam kloset duduk, penjaga kos, bebas banjir. Cocok untuk karyawan atau mahasiswa dengan budget hemat.
+            </p>
+            <div class="unit-foot">
+              <button class="btn btn-wa" type="button" data-open-va="survey" data-unit="1B">
+                Cek Ketersediaan &amp; Survei Unit 1B
+              </button>
+            </div>
           </div>
         </article>
 
-        <article class="unit-card">
-          <div class="unit-top">
-            <div>
-              <span class="unit-code">Unit 1C &middot; Bintaro BSD (Parigi)</span>
-              <h3>Kos AC Furnished 3x4 m</h3>
+        <!-- Unit 1C: 4 foto -->
+        <article class="unit-card" id="unit-1c">
+          <div class="unit-carousel" data-carousel>
+            <div class="carousel-track" aria-label="Galeri foto Unit 1C">
+              <div class="carousel-slide" data-zoom-src="assets/loc1-06-kos-furnished.jpg" data-caption="Unit 1C (Parigi) — Kamar kos AC furnished lengkap siap huni">
+                <img src="assets/loc1-06-kos-furnished.jpg" alt="Interior kamar kos AC furnished lengkap Unit 1C" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-07-kos-km-dalam.jpg" data-caption="Unit 1C (Parigi) — Kamar mandi dalam kloset duduk &amp; lemari 2 pintu">
+                <img src="assets/loc1-07-kos-km-dalam.jpg" alt="Kamar mandi dalam dan lemari 2 pintu Unit 1C" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-03-balkon-lantai2.jpg" data-caption="Lokasi 1 (Parigi) — Balkon lantai 2 luas &amp; terang">
+                <img src="assets/loc1-03-balkon-lantai2.jpg" alt="Balkon lantai 2 luas dan terang Bintaro BSD Parigi" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc1-08-view-balkon.webp" data-caption="Lokasi 1 (Parigi) — View balkon lantai 2 ke halaman &amp; gerbang depan">
+                <img src="assets/loc1-08-view-balkon.webp" alt="View balkon ke halaman dan gerbang depan Bintaro BSD Parigi" loading="lazy" />
+              </div>
             </div>
-            <div class="unit-price">
-              <strong>Rp 1.500.000</strong>
-              <span>/ bulan</span>
+            <button class="carousel-btn prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto berikutnya">&rsaquo;</button>
+            <span class="carousel-hint">Geser / Klik zoom</span>
+            <span class="carousel-counter">1/4</span>
+          </div>
+          <div class="unit-body">
+            <div class="unit-top">
+              <div>
+                <span class="unit-code">Unit 1C &middot; Bintaro BSD (Parigi)</span>
+                <h3>Kos AC Furnished 3x4 m</h3>
+              </div>
+              <div class="unit-price">
+                <strong>Rp 1.500.000</strong>
+                <span>/ bulan</span>
+              </div>
             </div>
-          </div>
-          <div class="unit-meta">
-            <span>3x4 m</span>
-            <span>AC</span>
-            <span>Furnished</span>
-            <span>Token 1300W</span>
-            <span>WiFi &amp; CCTV 24 Jam</span>
-            <span>Parkir Mobil Luas</span>
-          </div>
-          <p class="unit-specs">
-            Kamar kos furnished siap huni dengan AC dingin, kamar mandi dalam (kloset duduk), penjaga kos, parkir luas, dan bebas banjir. Pas untuk pekerja profesional, WFH, atau pengajar sekolah sekitar.
-          </p>
-          <div class="unit-foot">
-            <a class="btn btn-wa" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kos%20AC%20Bintaro%20BSD%20Parigi%20(Unit%201C%20-%20Rp%201%2C5%20jt%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">
-              Tanya Unit 1C via WhatsApp
-            </a>
+            <div class="unit-meta">
+              <span>3x4 m</span>
+              <span>AC</span>
+              <span>Furnished</span>
+              <span>Token 1300W</span>
+              <span>WiFi &amp; CCTV 24 Jam</span>
+              <span>Parkir Mobil Luas</span>
+            </div>
+            <p class="unit-specs">
+              Kamar kos furnished siap huni dengan AC dingin, kamar mandi dalam (kloset duduk), penjaga kos, parkir luas, dan bebas banjir. Pas untuk pekerja profesional, WFH, atau pengajar sekolah sekitar.
+            </p>
+            <div class="unit-foot">
+              <button class="btn btn-wa" type="button" data-open-va="survey" data-unit="1C">
+                Cek Ketersediaan &amp; Survei Unit 1C
+              </button>
+            </div>
           </div>
         </article>
 
-        <article class="unit-card">
-          <div class="unit-top">
-            <div>
-              <span class="unit-code">Unit 2A &middot; Bintaro Sudimara (Jombang)</span>
-              <h3>Kontrakan Sawil 4x6 m (Maps 5.0)</h3>
+        <!-- Unit 2A: 4 foto -->
+        <article class="unit-card" id="unit-2a">
+          <div class="unit-carousel" data-carousel>
+            <div class="carousel-track" aria-label="Galeri foto Unit 2A">
+              <div class="carousel-slide" data-zoom-src="assets/loc2-01-fasad-hero.jpg" data-caption="Unit 2A (Sudimara/Jombang) — Tampak depan blok abu-abu rapi &amp; teras bersekat">
+                <img src="assets/loc2-01-fasad-hero.jpg" alt="Tampak depan Kontrakan Sawil Bintaro Sudimara Jombang" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc2-03-interior-dapur.jpg" data-caption="Unit 2A (Sudimara/Jombang) — Lantai keramik putih bersih &amp; area dapur dalam">
+                <img src="assets/loc2-03-interior-dapur.jpg" alt="Interior lantai keramik putih dan dapur dalam Unit 2A" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc2-04-interior-terang.jpg" data-caption="Unit 2A (Sudimara/Jombang) — Ruang utama terang menghadap pintu kayu &amp; jendela">
+                <img src="assets/loc2-04-interior-terang.jpg" alt="Ruang utama terang menghadap pintu kayu dan jendela Unit 2A" loading="lazy" />
+              </div>
+              <div class="carousel-slide" data-zoom-src="assets/loc2-02-eksterior-teras.jpg" data-caption="Unit 2A (Sudimara/Jombang) — Deretan eksterior unit &amp; teras keramik terawat">
+                <img src="assets/loc2-02-eksterior-teras.jpg" alt="Deretan eksterior Kontrakan Sawil Bintaro Sudimara" loading="lazy" />
+              </div>
             </div>
-            <div class="unit-price">
-              <strong>Rp 850.000</strong>
-              <span>/ bulan</span>
+            <button class="carousel-btn prev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
+            <button class="carousel-btn next" type="button" aria-label="Foto berikutnya">&rsaquo;</button>
+            <span class="carousel-hint">Geser / Klik zoom</span>
+            <span class="carousel-counter">1/4</span>
+          </div>
+          <div class="unit-body">
+            <div class="unit-top">
+              <div>
+                <span class="unit-code">Unit 2A &middot; Bintaro Sudimara (Jombang)</span>
+                <h3>Kontrakan Sawil 4x6 m (Maps 5.0)</h3>
+              </div>
+              <div class="unit-price">
+                <strong>Rp 850.000</strong>
+                <span>/ bulan</span>
+              </div>
             </div>
-          </div>
-          <div class="unit-meta">
-            <span>4x6 m</span>
-            <span>Token 1300W</span>
-            <span>Rating Maps 5.0</span>
-            <span>10 mnt St. Sudimara</span>
-          </div>
-          <p class="unit-specs">
-            Lantai keramik putih bersih, teras depan, kamar mandi &amp; meja dapur di dalam, lingkungan aman dan nyaman. Pilihan hemat di bawah Rp 1 juta untuk komuter KRL Sudimara dan pasangan muda.
-          </p>
-          <div class="unit-foot">
-            <a class="btn btn-wa" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kontrakan%20Sawil%20Bintaro%20Sudimara%20Jombang%20(Unit%202A%20-%20Rp%20850%20rb%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">
-              Tanya Unit 2A via WhatsApp
-            </a>
+            <div class="unit-meta">
+              <span>4x6 m</span>
+              <span>Token 1300W</span>
+              <span>Rating Maps 5.0</span>
+              <span>10 mnt St. Sudimara</span>
+            </div>
+            <p class="unit-specs">
+              Lantai keramik putih bersih, teras depan, kamar mandi &amp; meja dapur di dalam, lingkungan aman dan nyaman. Pilihan hemat di bawah Rp 1 juta untuk komuter KRL Sudimara dan pasangan muda.
+            </p>
+            <div class="unit-foot">
+              <button class="btn btn-wa" type="button" data-open-va="survey" data-unit="2A">
+                Cek Ketersediaan &amp; Survei Unit 2A
+              </button>
+            </div>
           </div>
         </article>
       </div>
@@ -893,6 +1396,8 @@
         </div>
       </div>
 
+      <div class="table-swipe-hint" aria-hidden="true">&larr; Geser tabel ke samping &rarr;</div>
+
       <div class="table-wrap">
         <table>
           <thead>
@@ -906,7 +1411,7 @@
               <th class="tc">AC</th>
               <th class="tc">WiFi &amp; CCTV</th>
               <th class="tc">Parkir Mobil</th>
-              <th>Hubungi</th>
+              <th>Cek Unit</th>
             </tr>
           </thead>
           <tbody>
@@ -920,7 +1425,7 @@
               <td class="tc no">&mdash;</td>
               <td class="tc yes">&#10003;</td>
               <td class="tc yes">&#10003; Luas</td>
-              <td><a class="btn btn-wa btn-sm" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kontrakan%20Bintaro%20BSD%20Parigi%20(Unit%201A%20-%20Rp%201%2C8%20jt%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">WA 1A</a></td>
+              <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="1A">Pilih 1A</button></td>
             </tr>
             <tr>
               <td><strong>Unit 1B</strong></td>
@@ -932,7 +1437,7 @@
               <td class="tc no">&mdash;</td>
               <td class="tc yes">&#10003;</td>
               <td class="tc yes">&#10003; Luas</td>
-              <td><a class="btn btn-wa btn-sm" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kos%20Non-AC%20Bintaro%20BSD%20Parigi%20(Unit%201B%20-%20Rp%201%2C2%20jt%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">WA 1B</a></td>
+              <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="1B">Pilih 1B</button></td>
             </tr>
             <tr>
               <td><strong>Unit 1C</strong></td>
@@ -944,7 +1449,7 @@
               <td class="tc yes">&#10003;</td>
               <td class="tc yes">&#10003;</td>
               <td class="tc yes">&#10003; Luas</td>
-              <td><a class="btn btn-wa btn-sm" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kos%20AC%20Bintaro%20BSD%20Parigi%20(Unit%201C%20-%20Rp%201%2C5%20jt%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">WA 1C</a></td>
+              <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="1C">Pilih 1C</button></td>
             </tr>
             <tr>
               <td><strong>Unit 2A</strong></td>
@@ -956,7 +1461,7 @@
               <td class="tc no">&mdash;</td>
               <td class="tc no">&mdash;</td>
               <td class="tc no">&mdash;</td>
-              <td><a class="btn btn-wa btn-sm" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20tertarik%20dengan%20Kontrakan%20Sawil%20Bintaro%20Sudimara%20Jombang%20(Unit%202A%20-%20Rp%20850%20rb%2Fbln).%20Apakah%20masih%20tersedia%3F" target="_blank" rel="noopener">WA 2A</a></td>
+              <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="2A">Pilih 2A</button></td>
             </tr>
           </tbody>
         </table>
@@ -1082,17 +1587,141 @@
     <section class="contact-banner" aria-label="Kontak pengelola">
       <div>
         <h2>Mau Jadwalkan Survei Lokasi?</h2>
-        <p>Hubungi langsung pengelola <strong>Ibu Dani (0813-1521-0126)</strong> untuk cek unit kosong dan atur waktu survei di Parigi atau Sudimara.</p>
+        <p>Cek aturan, parkir, dan isi jadwal survei singkat melalui <strong>Asisten Virtual Ibu Dani</strong> sebelum terhubung ke WhatsApp pengelola.</p>
       </div>
-      <a class="btn btn-outline" href="https://wa.me/6281315210126?text=Halo%20Ibu%20Dani%2C%20saya%20ingin%20jadwalkan%20survei%20lokasi%20kontrakan%20%2F%20kos." target="_blank" rel="noopener">
-        WhatsApp Ibu Dani &rarr;
-      </a>
+      <button class="btn btn-outline" type="button" data-open-va="survey">
+        Jadwalkan Survei &rarr;
+      </button>
     </section>
   </main>
 
   <footer>
     Katalog Kontrakan &amp; Kos Bintaro BSD (Parigi) &amp; Kontrakan Sawil / Bintaro Sudimara (Jombang) &middot; Kontak Resmi: Ibu Dani (0813-1521-0126)
   </footer>
+
+  <!-- Floating Button -->
+  <button class="assistant-fab" type="button" data-open-va="faq" aria-label="Buka Asisten Virtual Ibu Dani">
+    <span class="fab-dot" aria-hidden="true"></span>
+    <span>Asisten Ibu Dani</span>
+  </button>
+
+  <!-- Virtual Assistant Modal -->
+  <div class="va-backdrop" id="vaBackdrop" role="dialog" aria-modal="true" aria-labelledby="vaTitle">
+    <div class="va-modal">
+      <div class="va-head">
+        <div class="va-head-info">
+          <div class="va-avatar" aria-hidden="true">ID</div>
+          <div>
+            <h3 id="vaTitle">Asisten Virtual Ibu Dani</h3>
+            <p>Tanya cepat aturan hunian &amp; jadwalkan survei resmi</p>
+          </div>
+        </div>
+        <button class="va-close" id="vaClose" type="button" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="va-tabs" role="tablist">
+        <button class="va-tab active" type="button" role="tab" data-va-tab="faq" aria-selected="true">
+          1. Tanya Cepat (FAQ)
+        </button>
+        <button class="va-tab" type="button" role="tab" data-va-tab="survey" aria-selected="false">
+          2. Cek Unit &amp; Jadwal Survei
+        </button>
+      </div>
+
+      <div class="va-body">
+        <!-- TAB 1: FAQ -->
+        <div class="va-panel active" id="vaPanelFaq">
+          <div class="faq-chips" aria-label="Topik cepat FAQ">
+            <button class="faq-chip active" type="button" data-faq="harga">Harga &amp; Unit</button>
+            <button class="faq-chip" type="button" data-faq="parkir">Parkir</button>
+            <button class="faq-chip" type="button" data-faq="biaya">Biaya Include &amp; Deposit</button>
+            <button class="faq-chip" type="button" data-faq="aturan">Aturan Penghuni &amp; Tamu</button>
+            <button class="faq-chip" type="button" data-faq="hewan">Hewan Peliharaan</button>
+            <button class="faq-chip" type="button" data-faq="lokasi">Lokasi Maps</button>
+          </div>
+
+          <form class="faq-search" id="faqSearchForm">
+            <input type="text" id="faqInput" placeholder="Ketik kata kunci (mis: pasutri, kucing, deposit, parkir, wifi)..." aria-label="Cari pertanyaan FAQ" />
+            <button class="btn btn-outline btn-sm" type="submit">Cari</button>
+          </form>
+
+          <div class="faq-answer" id="faqAnswer" aria-live="polite"></div>
+
+          <button class="btn btn-wa" type="button" id="goSurveyBtn">
+            Lanjut Cek Ketersediaan &amp; Jadwal Survei &rarr;
+          </button>
+        </div>
+
+        <!-- TAB 2: SURVEY FILTER -->
+        <div class="va-panel" id="vaPanelSurvey">
+          <div class="va-field">
+            <label for="vaName">Nama Anda</label>
+            <input type="text" id="vaName" placeholder="Contoh: Budi Santoso" autocomplete="name" />
+          </div>
+
+          <div class="va-field">
+            <label for="vaUnit">Unit yang Diminati</label>
+            <select id="vaUnit">
+              <option value="">-- Pilih tipe unit --</option>
+              <option value="1A">Unit 1A — Kontrakan 4x6 m Parigi (Rp 1.800.000/bln)</option>
+              <option value="1B">Unit 1B — Kos Non-AC Furnished Parigi (Rp 1.200.000/bln)</option>
+              <option value="1C">Unit 1C — Kos AC Furnished Parigi (Rp 1.500.000/bln)</option>
+              <option value="2A">Unit 2A — Kontrakan Sawil Sudimara (Rp 850.000/bln)</option>
+            </select>
+          </div>
+
+          <div class="va-row-2">
+            <div class="va-field">
+              <label for="vaMoveIn">Rencana Masuk</label>
+              <input type="text" id="vaMoveIn" placeholder="Contoh: 1 Januari 2027" />
+            </div>
+            <div class="va-field">
+              <label for="vaSurveyTime">Rencana Hari &amp; Jam Survei</label>
+              <input type="text" id="vaSurveyTime" placeholder="Contoh: Sabtu, 10.00 WIB" />
+            </div>
+          </div>
+
+          <div class="va-field">
+            <label>Kendaraan yang Dibawa</label>
+            <div class="veh-group" role="radiogroup" aria-label="Pilihan kendaraan">
+              <label class="veh-opt">
+                <input type="radio" name="vaVehicle" value="Mobil" />
+                <span>Mobil</span>
+              </label>
+              <label class="veh-opt">
+                <input type="radio" name="vaVehicle" value="Motor" />
+                <span>Motor</span>
+              </label>
+              <label class="veh-opt">
+                <input type="radio" name="vaVehicle" value="Tanpa Kendaraan" />
+                <span>Tanpa Kendaraan</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Alert: Unit 2A + Mobil -->
+          <div class="va-alert va-alert-warn" id="vaWarnCar" role="alert">
+            <strong>Info Parkir Mobil:</strong> Kontrakan Sawil (Unit 2A) <strong>tidak memiliki parkir mobil</strong>. Untuk Anda yang membawa mobil, silakan pilih <strong>Lokasi 1 (Bintaro BSD / Parigi)</strong> yang punya parkir mobil luas di dalam pagar:
+            <div class="va-switch-btns">
+              <button class="va-switch-btn" type="button" data-switch-unit="1A">Pindah ke Unit 1A (Rp 1,8 jt)</button>
+              <button class="va-switch-btn" type="button" data-switch-unit="1B">Pindah ke Unit 1B (Rp 1,2 jt)</button>
+              <button class="va-switch-btn" type="button" data-switch-unit="1C">Pindah ke Unit 1C (Rp 1,5 jt)</button>
+            </div>
+          </div>
+
+          <!-- Alert: Unit 2A + Motor -->
+          <div class="va-alert va-alert-info" id="vaInfoMotor" role="status">
+            <strong>Catatan Parkir Motor (Unit 2A):</strong> Di Kontrakan Sawil (Sudimara), kendaraan motor disarankan dimasukkan ke dalam kamar atau teras pribadi demi keamanan.
+          </div>
+
+          <button class="btn btn-wa" type="button" id="vaSendWa" disabled>
+            Kirim Jadwal Survei ke WhatsApp Ibu Dani
+          </button>
+          <p class="va-form-hint" id="vaFormHint">Lengkapi seluruh data di atas untuk mengaktifkan tombol WhatsApp Ibu Dani.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
@@ -1107,39 +1736,319 @@
 
   <script>
     (function () {
-      const buttons = document.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.photo-card');
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const target = btn.getAttribute('data-filter');
-          buttons.forEach(function (b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          cards.forEach(function (card) {
-            const loc = card.getAttribute('data-loc');
-            card.classList.toggle('hidden', target !== 'all' && loc !== target);
-          });
-        });
-      });
-
+      /* 1. Lightbox */
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lightboxImg');
       const lbCap = document.getElementById('lightboxCap');
       const lbClose = document.getElementById('lightboxClose');
 
-      cards.forEach(function (card) {
-        card.addEventListener('click', function () {
-          const img = card.querySelector('img');
-          lbImg.src = img.getAttribute('src');
-          lbImg.alt = img.getAttribute('alt');
-          lbCap.textContent = card.getAttribute('data-caption') || img.getAttribute('alt');
-          lb.classList.add('open');
-        });
-      });
-
+      function openLightbox(src, alt, caption) {
+        lbImg.src = src;
+        lbImg.alt = alt || '';
+        lbCap.textContent = caption || alt || '';
+        lb.classList.add('open');
+      }
       function closeLb() { lb.classList.remove('open'); }
       lbClose.addEventListener('click', closeLb);
       lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+
+      /* 2. Gallery Filter & Lightbox */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const photoCards = document.querySelectorAll('.photo-card');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          photoCards.forEach(function (card) {
+            const loc = card.getAttribute('data-loc');
+            card.classList.toggle('hidden', target !== 'all' && loc !== target);
+          });
+        });
+      });
+      photoCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const img = card.querySelector('img');
+          openLightbox(img.getAttribute('src'), img.getAttribute('alt'), card.getAttribute('data-caption'));
+        });
+      });
+
+      /* 3. Unit Photo Carousels (Swipe + Arrows + Counter + Zoom) */
+      document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+        const track = carousel.querySelector('.carousel-track');
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const counter = carousel.querySelector('.carousel-counter');
+        const prevBtn = carousel.querySelector('.carousel-btn.prev');
+        const nextBtn = carousel.querySelector('.carousel-btn.next');
+        const total = slides.length;
+
+        function getIndex() {
+          const w = track.clientWidth || 1;
+          return Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+        }
+        function updateCounter() {
+          counter.textContent = (getIndex() + 1) + '/' + total;
+        }
+        function goTo(idx) {
+          const target = (idx + total) % total;
+          track.scrollTo({ left: target * track.clientWidth, behavior: 'smooth' });
+        }
+
+        prevBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          goTo(getIndex() - 1);
+        });
+        nextBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          goTo(getIndex() + 1);
+        });
+        track.addEventListener('scroll', updateCounter, { passive: true });
+        window.addEventListener('resize', updateCounter);
+
+        slides.forEach(function (slide) {
+          slide.addEventListener('click', function () {
+            const img = slide.querySelector('img');
+            openLightbox(
+              slide.getAttribute('data-zoom-src') || img.getAttribute('src'),
+              img.getAttribute('alt'),
+              slide.getAttribute('data-caption')
+            );
+          });
+        });
+      });
+
+      /* 4. Virtual Assistant Modal (FAQ + Smart Survey Filter) */
+      const vaBackdrop = document.getElementById('vaBackdrop');
+      const vaClose = document.getElementById('vaClose');
+      const vaTabs = document.querySelectorAll('[data-va-tab]');
+      const vaPanelFaq = document.getElementById('vaPanelFaq');
+      const vaPanelSurvey = document.getElementById('vaPanelSurvey');
+      const faqChips = document.querySelectorAll('.faq-chip');
+      const faqAnswer = document.getElementById('faqAnswer');
+      const faqSearchForm = document.getElementById('faqSearchForm');
+      const faqInput = document.getElementById('faqInput');
+      const goSurveyBtn = document.getElementById('goSurveyBtn');
+
+      const vaName = document.getElementById('vaName');
+      const vaUnit = document.getElementById('vaUnit');
+      const vaMoveIn = document.getElementById('vaMoveIn');
+      const vaSurveyTime = document.getElementById('vaSurveyTime');
+      const vaVehicles = document.querySelectorAll('input[name="vaVehicle"]');
+      const vaWarnCar = document.getElementById('vaWarnCar');
+      const vaInfoMotor = document.getElementById('vaInfoMotor');
+      const vaSendWa = document.getElementById('vaSendWa');
+      const vaFormHint = document.getElementById('vaFormHint');
+
+      const UNIT_LABELS = {
+        '1A': 'Unit 1A — Kontrakan 4x6 m Bintaro BSD Parigi (Rp 1.800.000/bln)',
+        '1B': 'Unit 1B — Kos Non-AC Furnished Bintaro BSD Parigi (Rp 1.200.000/bln)',
+        '1C': 'Unit 1C — Kos AC Furnished Bintaro BSD Parigi (Rp 1.500.000/bln)',
+        '2A': 'Unit 2A — Kontrakan Sawil Bintaro Sudimara Jombang (Rp 850.000/bln)'
+      };
+
+      const FAQ_DATA = {
+        harga: {
+          title: 'Daftar Harga & Tipe Unit (Sewa Bulanan)',
+          html: '<ul>' +
+            '<li><strong>Unit 1A (Parigi):</strong> Kontrakan 4x6 m kamar tertutup — <strong>Rp 1.800.000/bln</strong></li>' +
+            '<li><strong>Unit 1B (Parigi):</strong> Kos Non-AC Furnished 3x4 m — <strong>Rp 1.200.000/bln</strong></li>' +
+            '<li><strong>Unit 1C (Parigi):</strong> Kos AC Furnished 3x4 m — <strong>Rp 1.500.000/bln</strong></li>' +
+            '<li><strong>Unit 2A (Sudimara/Jombang):</strong> Kontrakan Sawil 4x6 m — <strong>Rp 850.000/bln</strong></li>' +
+            '</ul>'
+        },
+        parkir: {
+          title: 'Aturan Parkir per Lokasi',
+          html: '<ul>' +
+            '<li><strong>Lokasi 1 (Bintaro BSD / Parigi):</strong> Tersedia <strong>parkir mobil dan motor luas</strong> di dalam pagar.</li>' +
+            '<li><strong>Lokasi 2 (Kontrakan Sawil / Sudimara):</strong> <strong>Tidak tersedia parkir mobil</strong>. Untuk kendaraan motor disarankan dimasukkan ke dalam kamar atau teras pribadi demi keamanan.</li>' +
+            '</ul>'
+        },
+        biaya: {
+          title: 'Biaya Termasuk (Include) & Deposit',
+          html: '<ul>' +
+            '<li><strong>Deposit:</strong> <strong>Tidak ada uang deposit (bebas deposit)</strong>. Sewa menggunakan sistem bulanan.</li>' +
+            '<li><strong>Sudah Termasuk (Include):</strong> Harga sewa sudah termasuk <strong>air</strong>, <strong>parkir</strong>, dan <strong>WiFi</strong> (khusus Lokasi 1 Parigi).</li>' +
+            '<li><strong>Di Luar Harga Sewa:</strong> Hanya <strong>listrik</strong> dengan sistem token mandiri 1300W di tiap unit.</li>' +
+            '</ul>'
+        },
+        aturan: {
+          title: 'Aturan Penghuni, Jam Malam & Tamu',
+          html: '<ul>' +
+            '<li><strong>Jenis Hunian:</strong> Kos dan kontrakan bersifat <strong>campur</strong>.</li>' +
+            '<li><strong>Pasutri:</strong> Diperbolehkan dengan syarat <strong>wajib menunjukkan buku nikah</strong>. Pasangan yang belum menikah dilarang menginap atau tinggal sekamar.</li>' +
+            '<li><strong>Jam Malam &amp; Tamu:</strong> <strong>Tidak ada jam malam</strong> (akses bebas 24 jam). Tamu lawan jenis tidak diperbolehkan menginap atau masuk kamar berduaan.</li>' +
+            '</ul>'
+        },
+        hewan: {
+          title: 'Aturan Hewan Peliharaan',
+          html: '<p><strong>Kucing diperbolehkan</strong> selama penghuni wajib menjaga kebersihan dan ketertiban lingkungan. <strong>Anjing tidak diperbolehkan</strong>.</p>'
+        },
+        lokasi: {
+          title: 'Alamat & Link Google Maps',
+          html: '<ul>' +
+            '<li><strong>Lokasi 1 (Parigi):</strong> Jl. Sumber Rejeki RT 01/RW 06, Parigi, Pondok Aren — <a href="https://www.google.com/maps/place/Kontrakan+dan+Kos+Bintaro+BSD/@-6.2835991,106.6929457,17z" target="_blank" rel="noopener">Buka Google Maps</a></li>' +
+            '<li><strong>Lokasi 2 (Sudimara/Jombang):</strong> Jl. Kalimantan II Gg. H Boang, Jombang, Ciputat (Rating 5.0) — <a href="https://www.google.com/maps/place/Kontrakan+Bintaro+Sudimara/@-6.289879,106.6998837,17z" target="_blank" rel="noopener">Buka Google Maps</a></li>' +
+            '</ul>'
+        }
+      };
+
+      function renderFaq(key) {
+        const item = FAQ_DATA[key] || FAQ_DATA.harga;
+        faqAnswer.innerHTML = '<h4>' + item.title + '</h4>' + item.html;
+        faqChips.forEach(function (c) {
+          c.classList.toggle('active', c.getAttribute('data-faq') === key);
+        });
+      }
+
+      function matchFaqKeyword(q) {
+        const text = (q || '').toLowerCase().trim();
+        if (!text) return 'harga';
+        if (/kucing|anjing|hewan|pelihara|pet/.test(text)) return 'hewan';
+        if (/parkir|mobil|motor|garasi|pagar/.test(text)) return 'parkir';
+        if (/deposit|uang jaminan|dp|include|termasuk|listrik|token|air|wifi|biaya|bulanan/.test(text)) return 'biaya';
+        if (/pasutri|nikah|campur|tamu|jam malam|menginap|nginep|cewek|cowok|aturan|bebas/.test(text)) return 'aturan';
+        if (/maps|map|alamat|lokasi|dimana|di mana|stasiun|tol|parigi|sudimara|jombang/.test(text)) return 'lokasi';
+        if (/harga|unit|1a|1b|1c|2a|ac|furnished|ukuran|sewa/.test(text)) return 'harga';
+        return null;
+      }
+
+      faqChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          faqInput.value = '';
+          renderFaq(chip.getAttribute('data-faq'));
+        });
+      });
+
+      faqSearchForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const key = matchFaqKeyword(faqInput.value);
+        if (key) {
+          renderFaq(key);
+        } else {
+          faqChips.forEach(function (c) { c.classList.remove('active'); });
+          faqAnswer.innerHTML = '<h4>Topik tidak ditemukan di FAQ cepat</h4>' +
+            '<p>Silakan pilih salah satu tombol topik di atas (Harga, Parkir, Biaya Include &amp; Deposit, Aturan, Hewan, atau Lokasi), atau lanjut ke tab <strong>Cek Unit &amp; Jadwal Survei</strong> untuk langsung terhubung ke Ibu Dani.</p>';
+        }
+      });
+
+      function setVaTab(tabName) {
+        const isSurvey = tabName === 'survey';
+        vaTabs.forEach(function (t) {
+          const active = t.getAttribute('data-va-tab') === tabName;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        vaPanelFaq.classList.toggle('active', !isSurvey);
+        vaPanelSurvey.classList.toggle('active', isSurvey);
+      }
+
+      vaTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          setVaTab(tab.getAttribute('data-va-tab'));
+        });
+      });
+      goSurveyBtn.addEventListener('click', function () { setVaTab('survey'); });
+
+      function getSelectedVehicle() {
+        for (let i = 0; i < vaVehicles.length; i++) {
+          if (vaVehicles[i].checked) return vaVehicles[i].value;
+        }
+        return '';
+      }
+
+      function validateSurvey() {
+        const name = vaName.value.trim();
+        const unit = vaUnit.value;
+        const moveIn = vaMoveIn.value.trim();
+        const surveyTime = vaSurveyTime.value.trim();
+        const vehicle = getSelectedVehicle();
+
+        const is2aCar = unit === '2A' && vehicle === 'Mobil';
+        const is2aMotor = unit === '2A' && vehicle === 'Motor';
+
+        vaWarnCar.classList.toggle('show', is2aCar);
+        vaInfoMotor.classList.toggle('show', is2aMotor);
+
+        const ready = Boolean(name && unit && moveIn && surveyTime && vehicle) && !is2aCar;
+        vaSendWa.disabled = !ready;
+
+        if (is2aCar) {
+          vaFormHint.textContent = 'Pilih salah satu unit Lokasi 1 (Parigi) di atas yang memiliki parkir mobil luas, atau ubah pilihan kendaraan.';
+        } else if (ready) {
+          vaFormHint.textContent = 'Data lengkap. Klik tombol hijau di atas untuk membuka WhatsApp Ibu Dani.';
+        } else {
+          vaFormHint.textContent = 'Lengkapi seluruh data di atas untuk mengaktifkan tombol WhatsApp Ibu Dani.';
+        }
+      }
+
+      [vaName, vaUnit, vaMoveIn, vaSurveyTime].forEach(function (el) {
+        el.addEventListener('input', validateSurvey);
+        el.addEventListener('change', validateSurvey);
+      });
+      vaVehicles.forEach(function (r) {
+        r.addEventListener('change', validateSurvey);
+      });
+
+      document.querySelectorAll('[data-switch-unit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          vaUnit.value = btn.getAttribute('data-switch-unit');
+          validateSurvey();
+        });
+      });
+
+      vaSendWa.addEventListener('click', function () {
+        if (vaSendWa.disabled) return;
+        const name = vaName.value.trim();
+        const unitCode = vaUnit.value;
+        const unitLabel = UNIT_LABELS[unitCode] || unitCode;
+        const moveIn = vaMoveIn.value.trim();
+        const vehicle = getSelectedVehicle();
+        const surveyTime = vaSurveyTime.value.trim();
+
+        const lines = [
+          'Halo Ibu Dani, saya ingin cek ketersediaan unit & jadwalkan survei:',
+          '- Nama: ' + name,
+          '- Unit diminati: ' + unitLabel,
+          '- Rencana masuk: ' + moveIn,
+          '- Kendaraan: ' + vehicle,
+          '- Rencana survei: ' + surveyTime,
+          '',
+          'Apakah unit tersebut tersedia di jadwal itu? Terima kasih.'
+        ];
+        const waUrl = 'https://wa.me/6281315210126?text=' + encodeURIComponent(lines.join('\n'));
+        window.open(waUrl, '_blank', 'noopener');
+      });
+
+      function openAssistant(tabName, unitCode) {
+        if (unitCode && UNIT_LABELS[unitCode]) {
+          vaUnit.value = unitCode;
+        }
+        setVaTab(tabName || 'faq');
+        validateSurvey();
+        vaBackdrop.classList.add('open');
+      }
+
+      function closeAssistant() {
+        vaBackdrop.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-open-va]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openAssistant(el.getAttribute('data-open-va'), el.getAttribute('data-unit'));
+        });
+      });
+
+      vaClose.addEventListener('click', closeAssistant);
+      vaBackdrop.addEventListener('click', function (e) { if (e.target === vaBackdrop) closeAssistant(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeLb();
+          closeAssistant();
+        }
+      });
+
+      renderFaq('harga');
+      validateSurvey();
     })();
   </script>
 </body>
