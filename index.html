@@ -12,6 +12,14 @@
   <meta property="og:image" content="https://cobacobacobacobacoba5-cloud.github.io/kontrakan-bintaro/assets/loc1-01-fasad-hero.jpg" />
   <meta property="og:image:alt" content="Tampak Depan Kontrakan dan Kos Bintaro BSD CoLiving Parigi" />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KCLCX20QK1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KCLCX20QK1');
+  </script>
   <style>
     :root {
       --bg: #f6f8f7;
@@ -2016,6 +2024,12 @@
           'Apakah unit tersebut tersedia di jadwal itu? Terima kasih.'
         ];
         const waUrl = 'https://wa.me/6281315210126?text=' + encodeURIComponent(lines.join('\n'));
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'whatsapp_survey_click', {
+            unit_code: unitCode || 'unknown',
+            vehicle: vehicle || 'unknown'
+          });
+        }
         window.open(waUrl, '_blank', 'noopener');
       });
 
@@ -2026,6 +2040,12 @@
         setVaTab(tabName || 'faq');
         validateSurvey();
         vaBackdrop.classList.add('open');
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'open_virtual_assistant', {
+            tab_name: tabName || 'faq',
+            unit_code: unitCode || 'general'
+          });
+        }
       }
 
       function closeAssistant() {
