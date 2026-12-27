@@ -487,6 +487,16 @@
       margin: 0;
       font-size: 1.08rem;
     }
+    .badge-full {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #b91c1c;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
     .unit-price {
       text-align: right;
       flex-shrink: 0;
@@ -1218,7 +1228,7 @@
           <div class="unit-body">
             <div class="unit-top">
               <div>
-                <span class="unit-code">Unit 1A &middot; Bintaro BSD (Parigi)</span>
+                <span class="unit-code">Unit 1A &middot; Bintaro BSD (Parigi)</span> <span class="badge-full">Penuh</span>
                 <h3>Kontrakan 4x6 m (Kamar Tertutup)</h3>
               </div>
               <div class="unit-price">
@@ -1236,8 +1246,8 @@
               Kamar tidur tertutup berpintu &amp; berkunci, ruang tamu, dapur dalam, kamar mandi kloset duduk, bebas banjir. Ideal untuk pasangan muda, keluarga kecil, atau pekerja BSD/Bintaro bermobil.
             </p>
             <div class="unit-foot">
-              <button class="btn btn-wa" type="button" data-open-va="survey" data-unit="1A">
-                Cek Ketersediaan &amp; Survei Unit 1A
+              <button class="btn btn-wa" type="button" disabled>
+                Unit 1A Penuh
               </button>
             </div>
           </div>
@@ -1368,7 +1378,7 @@
           <div class="unit-body">
             <div class="unit-top">
               <div>
-                <span class="unit-code">Unit 2A &middot; Bintaro Sudimara (Jombang)</span>
+                <span class="unit-code">Unit 2A &middot; Bintaro Sudimara (Jombang)</span> <span class="badge-full">Penuh</span>
                 <h3>Kontrakan Sawil 4x6 m (Maps 5.0)</h3>
               </div>
               <div class="unit-price">
@@ -1386,8 +1396,8 @@
               Lantai keramik putih bersih, teras depan, kamar mandi &amp; meja dapur di dalam, lingkungan aman dan nyaman. Pilihan hemat di bawah Rp 1 juta untuk komuter KRL Sudimara dan pasangan muda.
             </p>
             <div class="unit-foot">
-              <button class="btn btn-wa" type="button" data-open-va="survey" data-unit="2A">
-                Cek Ketersediaan &amp; Survei Unit 2A
+              <button class="btn btn-wa" type="button" disabled>
+                Unit 2A Penuh
               </button>
             </div>
           </div>
@@ -1424,7 +1434,7 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Unit 1A</strong></td>
+              <td><strong>Unit 1A</strong> <span class="badge-full">Penuh</span></td>
               <td>Bintaro BSD (Parigi)</td>
               <td>Kontrakan 4x6 m</td>
               <td><strong>Rp 1.800.000</strong></td>
@@ -1433,7 +1443,7 @@
               <td class="tc no">&mdash;</td>
               <td class="tc yes">&#10003;</td>
               <td class="tc yes">&#10003; Luas</td>
-              <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="1A">Pilih 1A</button></td>
+              <td><button class="btn btn-wa btn-sm" type="button" disabled>Penuh</button></td>
             </tr>
             <tr>
               <td><strong>Unit 1B</strong></td>
@@ -1460,7 +1470,7 @@
               <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="1C">Pilih 1C</button></td>
             </tr>
             <tr>
-              <td><strong>Unit 2A</strong></td>
+              <td><strong>Unit 2A</strong> <span class="badge-full">Penuh</span></td>
               <td>Bintaro Sudimara (Jombang)</td>
               <td>Kontrakan 4x6 m</td>
               <td><strong>Rp 850.000</strong></td>
@@ -1469,7 +1479,7 @@
               <td class="tc no">&mdash;</td>
               <td class="tc no">&mdash;</td>
               <td class="tc no">&mdash;</td>
-              <td><button class="btn btn-wa btn-sm" type="button" data-open-va="survey" data-unit="2A">Pilih 2A</button></td>
+              <td><button class="btn btn-wa btn-sm" type="button" disabled>Penuh</button></td>
             </tr>
           </tbody>
         </table>
@@ -1671,10 +1681,10 @@
             <label for="vaUnit">Unit yang Diminati</label>
             <select id="vaUnit">
               <option value="">-- Pilih tipe unit --</option>
-              <option value="1A">Unit 1A — Kontrakan 4x6 m Parigi (Rp 1.800.000/bln)</option>
+              <option value="1A" disabled>Unit 1A — Kontrakan 4x6 m Parigi (PENUH)</option>
               <option value="1B">Unit 1B — Kos Non-AC Furnished Parigi (Rp 1.200.000/bln)</option>
               <option value="1C">Unit 1C — Kos AC Furnished Parigi (Rp 1.500.000/bln)</option>
-              <option value="2A">Unit 2A — Kontrakan Sawil Sudimara (Rp 850.000/bln)</option>
+              <option value="2A" disabled>Unit 2A — Kontrakan Sawil Sudimara (PENUH)</option>
             </select>
           </div>
 
@@ -1711,7 +1721,6 @@
           <div class="va-alert va-alert-warn" id="vaWarnCar" role="alert">
             <strong>Info Parkir Mobil:</strong> Kontrakan Sawil (Unit 2A) <strong>tidak memiliki parkir mobil</strong>. Untuk Anda yang membawa mobil, silakan pilih <strong>Lokasi 1 (Bintaro BSD / Parigi)</strong> yang punya parkir mobil luas di dalam pagar:
             <div class="va-switch-btns">
-              <button class="va-switch-btn" type="button" data-switch-unit="1A">Pindah ke Unit 1A (Rp 1,8 jt)</button>
               <button class="va-switch-btn" type="button" data-switch-unit="1B">Pindah ke Unit 1B (Rp 1,2 jt)</button>
               <button class="va-switch-btn" type="button" data-switch-unit="1C">Pindah ke Unit 1C (Rp 1,5 jt)</button>
             </div>
@@ -1858,10 +1867,10 @@
         harga: {
           title: 'Daftar Harga & Tipe Unit (Sewa Bulanan)',
           html: '<ul>' +
-            '<li><strong>Unit 1A (Parigi):</strong> Kontrakan 4x6 m kamar tertutup — <strong>Rp 1.800.000/bln</strong></li>' +
+            '<li><strong>Unit 1A (Parigi):</strong> Kontrakan 4x6 m kamar tertutup — <strong>Rp 1.800.000/bln</strong> (penuh)</li>' +
             '<li><strong>Unit 1B (Parigi):</strong> Kos Non-AC Furnished 3x4 m — <strong>Rp 1.200.000/bln</strong></li>' +
             '<li><strong>Unit 1C (Parigi):</strong> Kos AC Furnished 3x4 m — <strong>Rp 1.500.000/bln</strong></li>' +
-            '<li><strong>Unit 2A (Sudimara/Jombang):</strong> Kontrakan Sawil 4x6 m — <strong>Rp 850.000/bln</strong></li>' +
+            '<li><strong>Unit 2A (Sudimara/Jombang):</strong> Kontrakan Sawil 4x6 m — <strong>Rp 850.000/bln</strong> (penuh)</li>' +
             '</ul>'
         },
         parkir: {
